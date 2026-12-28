@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Can AI weather models follow a monsoon low? Ratul Tarafder</title>
+<meta name="description" content="Four AI weather models tested against the ECMWF ensemble on 133 monsoon low-pressure systems, 2018 to 2025.">
+<link rel="canonical" href="https://ratultarafder.github.io/research/monsoon-lows/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Can AI weather models follow a monsoon low? Ratul Tarafder">
+<meta property="og:description" content="Four AI weather models tested against the ECMWF ensemble on 133 monsoon low-pressure systems, 2018 to 2025.">
+<meta property="og:url" content="https://ratultarafder.github.io/research/monsoon-lows/">
+<meta property="og:image" content="https://ratultarafder.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="module" src="../../assets/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="../../">Ratul Tarafder</a>
+<nav aria-label="Main"><a href="../../about/">About</a><a href="../../research/" aria-current=page>Research</a><a href="../../projects/">Projects</a><a href="../../beyond/">Beyond</a><a href="../../contact/">Contact</a></nav>
+<button class="tool" id="search" type="button" aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><kbd>⌘ K</kbd></button>
+<button class="tool" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+<a class="btn main" href="../../cv/">CV</a>
+</div></header>
+<dialog id="find" aria-label="Search this site"><label class="vh" for="q">Search this site</label><input id="q" type="search" placeholder="Search pages, projects or skills" autocomplete="off"><ul id="hits"><li><a href="../../" data-k="photo name">Home<small>Start page</small></a></li><li><a href="../../about/" data-k="education iiser bs-ms physics experience skills python courses">About me<small>Background, timeline and skills</small></a></li><li><a href="../../about/#path" data-k="experience seema sharma ashna bajpai bedartha goswami">Timeline<small>Every project and role since 2023</small></a></li><li><a href="../../research/" data-k="thesis weather aurora fourcastnet pangu fengwu ecmwf explorer">Research<small>How far off each forecast is, on a map</small></a></li><li><a href="../../research/monsoon-lows/" data-k="monsoon low pressure systems bootstrap brier detection limits">Thesis case study<small>Full results, with charts and number tables</small></a></li><li><a href="../../projects/" data-k="all work list">Projects<small>Everything I have built</small></a></li><li><a href="../../projects/first-physics/" data-k="pythia geant4 lhc proton bone srru2o6 xrd rietveld synthesis materials">First physics projects<small>Collisions, tissue and a crystal, 2023 to 2024</small></a></li><li><a href="../../projects/chroma-calo/" data-k="geant4 c++ root scintillator physics calorimeter">Chroma.Calo<small>A five-crystal particle detector, simulated</small></a></li><li><a href="../../projects/code-review/" data-k="github pull request coderabbit internship industry">Automated code review<small>Internship at Coriolis Technologies, 2025</small></a></li><li><a href="../../projects/lara/" data-k="rust tauri react typescript ffmpeg">Lara<small>An open-source video editor with AI</small></a></li><li><a href="../../beyond/" data-k="pixels club abhyasika disha volunteer">Beyond work<small>Photography and teaching</small></a></li><li><a href="../../cv/" data-k="resume pdf download">CV<small>Two pages, ready to print</small></a></li><li><a href="../../contact/" data-k="email linkedin github phd role hire">Contact<small>How to reach me</small></a></li></ul><p id="none" class="soft" hidden>Nothing matches. Try a project name or a tool.</p></dialog>
+<main id="main" class="paper"><div class="wrap">
+<h1>Can AI weather models follow a monsoon low?</h1>
+<p class="stand">AI models now rival physics-based forecasts on global scores. I tested four of them on the storms that bring much of India’s summer rain. Three followed the storms more closely than ECMWF did. The fourth held on to them less than half the time.</p>
+<dl class="facts">
+<div><dt>Thesis</dt><dd>BS-MS, IISER Pune, 2026</dd></div>
+<div><dt>Supervisor</dt><dd>Dr. Bedartha Goswami</dd></div>
+<div><dt>Storms</dt><dd>133, from 2018 to 2025</dd></div>
+<div><dt>Forecasts</dt><dd>532 for each of six systems</dd></div>
+</dl>
+
+<h2>Why these storms</h2>
+<p>Monsoon low-pressure systems form over and near the Bay of Bengal and drift inland over a few days. Their winds are only about 5 to 10 m/s, and they lack the warm core that makes a cyclone easy to find.</p>
+<p>AI weather models have mostly been judged on global fields and on tropical cyclones. I found no earlier study that tracked monsoon lows in AI forecasts beside an operational ensemble.</p>
+
+<h2 id="setup">How I set up the test</h2>
+<p>I found the reference storms in ERA5 reanalysis with a tracker designed for monsoon lows (Vishnu et al., 2020), then ran the same tracker on every forecast. The one change was a looser humidity threshold, applied equally to all six systems. Each was started 24, 48, 72 and 120 hours before a storm formed and run through the storm’s life.</p>
+<p>FourCastNet 3 and Aurora 1.5 give 50-member ensembles, so I compared them with the 50-member ECMWF ensemble. Pangu-Weather and FengWu give one forecast, so I compared them with the ECMWF control run.</p>
+<figure class="fig"><a href="../../assets/img/case-2024-ensembles.webp"><img src="../../assets/img/case-2024-ensembles.webp" width="1757" height="1566" loading="lazy" alt="Four map panels of the 2024 depression. Aurora 1.5 and ECMWF member tracks follow the observed storm west across India. FourCastNet 3 tracks cluster over the northern Bay of Bengal and Bangladesh."></a>
+<figcaption><strong>One storm, three ensembles.</strong> The depression of August and September 2024, forecast 24 hours before it formed. Black is the ERA5 reference track. Aurora 1.5 (orange) and ECMWF (grey) follow it inland; most FourCastNet 3 members (blue) stay farther north and east. Select the figure to see it full size.</figcaption></figure>
+
+<h2>Three AI models stay closer to the storm</h2>
+<p>The order is the same on every day. Aurora 1.5 has the smallest error, followed by FengWu and Pangu-Weather, then the two ECMWF forecasts, then FourCastNet 3.</p>
+<figure class="fig"><div class="plot" id="c-error" data-alt="Line chart of mean track position error for six systems over five days. Aurora 1.5 is lowest, from 197 to 216 km. FourCastNet 3 is highest, rising from 373 to 633 km."></div>
+<figcaption><strong>Distance between the forecast and real storm centre.</strong> All six systems scored on the same storm times. Shading is the 95% interval, drawn for Aurora 1.5 and the ECMWF ensemble.</figcaption><details><summary>Show the numbers</summary><div class="tw"><table><thead><tr><th scope="col">System, km</th><th scope="col">Day 1</th><th scope="col">Day 2</th><th scope="col">Day 3</th><th scope="col">Day 4</th><th scope="col">Day 5</th></tr></thead><tbody><tr><th scope="row">Aurora 1.5</th><td>197 [163, 235]</td><td>161 [138, 188]</td><td>175 [153, 198]</td><td>204 [178, 230]</td><td>216 [180, 264]</td></tr><tr><th scope="row">FengWu</th><td>229 [189, 274]</td><td>188 [157, 229]</td><td>222 [186, 260]</td><td>239 [204, 280]</td><td>250 [200, 316]</td></tr><tr><th scope="row">Pangu-Weather</th><td>239 [190, 301]</td><td>208 [173, 252]</td><td>239 [212, 277]</td><td>253 [213, 297]</td><td>267 [212, 341]</td></tr><tr><th scope="row">ECMWF ensemble</th><td>296 [249, 348]</td><td>250 [217, 293]</td><td>268 [238, 301]</td><td>283 [242, 329]</td><td>316 [250, 404]</td></tr><tr><th scope="row">ECMWF control</th><td>344 [289, 411]</td><td>317 [267, 376]</td><td>343 [297, 387]</td><td>363 [303, 425]</td><td>414 [331, 503]</td></tr><tr><th scope="row">FourCastNet 3</th><td>373 [318, 431]</td><td>351 [308, 395]</td><td>401 [351, 454]</td><td>496 [422, 570]</td><td>633 [543, 726]</td></tr></tbody></table></div></details></figure>
+<p>Pairing each AI model with its ECMWF counterpart gives a sharper answer. For the three leading models the whole interval sits on the AI side, for weak lows and for depressions.</p>
+<figure class="fig"><div class="plot" id="c-pairs" data-alt="Paired differences in error. Aurora 1.5, FengWu and Pangu-Weather are closer than ECMWF by 57 to 119 km. FourCastNet 3 is farther by 96 to 156 km."></div>
+<figcaption><strong>AI error minus ECMWF error, days 1 to 5.</strong> Open circles are the 77 lows, filled circles the 56 depressions. Lines are 95% intervals.</figcaption><details><summary>Show the numbers</summary><div class="tw"><table><thead><tr><th scope="col">Pair</th><th scope="col">Lows, km</th><th scope="col">Depressions, km</th></tr></thead><tbody><tr><th scope="row">Aurora 1.5 minus ensemble</th><td>−78 [−109, −45]</td><td>−105 [−133, −80]</td></tr><tr><th scope="row">FengWu minus control</th><td>−83 [−127, −40]</td><td>−119 [−175, −57]</td></tr><tr><th scope="row">Pangu-Weather minus control</th><td>−57 [−98, −13]</td><td>−91 [−145, −38]</td></tr><tr><th scope="row">FourCastNet 3 minus ensemble</th><td>+96 [+37, +149]</td><td>+156 [+96, +221]</td></tr></tbody></table></div></details></figure>
+<p>The AI advantage looks larger for depressions, but with only 56 of them I can’t rule out that it is the same in both classes.</p>
+
+<h2>FourCastNet 3 often loses the storm</h2>
+<p>A small error means little if the forecast has dropped the storm. FourCastNet 3 holds it 47% of the time when started a day ahead and 28% when started five days ahead. Aurora 1.5 barely changes.</p>
+<figure class="fig"><div class="plot" id="c-lead" data-alt="Detection rate by start time. Aurora 1.5 goes from 77 to 71 percent. FourCastNet 3 falls from 47 to 28 percent."></div>
+<figcaption><strong>How often each forecast still has the storm.</strong> For ensembles this is the average over members.</figcaption><details><summary>Show the numbers</summary><div class="tw"><table><thead><tr><th scope="col">System</th><th scope="col">Started 24 h before</th><th scope="col">Started 120 h before</th></tr></thead><tbody><tr><th scope="row">Pangu-Weather</th><td>78%</td><td>65%</td></tr><tr><th scope="row">Aurora 1.5</th><td>77%</td><td>71%</td></tr><tr><th scope="row">ECMWF control</th><td>72%</td><td>65%</td></tr><tr><th scope="row">FengWu</th><td>70%</td><td>49%</td></tr><tr><th scope="row">ECMWF ensemble</th><td>67%</td><td>60%</td></tr><tr><th scope="row">FourCastNet 3</th><td>47%</td><td>28%</td></tr></tbody></table></div></details></figure>
+
+<h2>The error is mostly one of speed</h2>
+<p>I split each miss into two parts: along the storm’s path and across it. All six systems run slightly ahead of the storm up to day 2 and fall behind from day 4. FourCastNet 3 ends up 248 km behind, the ECMWF ensemble 126 km and Aurora 1.5 89 km. Sideways errors stay small.</p>
+<p>So the forecast route is a better guide than the forecast position at a given hour. A delay this consistent can also be allowed for.</p>
+
+<h2>No ensemble is well calibrated yet</h2>
+<p>In a well-calibrated ensemble the spread between members matches the size of the error, a ratio of 1. Aurora 1.5 (1.23) and ECMWF (1.22) spread too widely. FourCastNet 3 (0.85) spreads too little for the size of its error. On the fair Brier score, which rates the probabilities, Aurora 1.5 comes out ahead of ECMWF.</p>
+
+<h2>What this does not show</h2>
+<ul>
+<li>Forecasts were run only where a storm formed, so I can’t say how often each model raises a false alarm.</li>
+<li>Aurora’s training data overlaps the first test years, 2018 to 2021. The other three models were trained only on earlier years.</li>
+<li>The AI models started from ERA5 and ECMWF from its own analysis, so this is not yet a real-time comparison.</li>
+<li>I verified position. Rainfall and intensity, which shape the damage, are still to do.</li>
+</ul>
+
+<h2 id="next">What I would do next</h2>
+<p>First, run every system through periods with no storm and count the false alarms. Then start the AI models from the ECMWF analysis, and look at why FourCastNet 3 loses these storms: whether the vortex fades, its moisture does, or the tracker’s rules are at fault.</p>
+<div class="more"><a class="btn main" href="https://dyn-warrior.github.io/lps-thesis-supplement/">Browse all 211 figures</a><a class="btn" href="../../contact/">Ask me about it</a></div>
+</div></main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../../about/">About</a><a href="../../research/" aria-current=page>Research</a><a href="../../projects/">Projects</a><a href="../../beyond/">Beyond</a><a href="../../contact/">Contact</a><a href="../../cv/">CV</a></nav><nav aria-label="Profiles"><a href="https://www.linkedin.com/in/ratul-tarafder/">LinkedIn</a><a href="https://github.com/dyn-warrior">GitHub</a></nav><p>Storm maps are redrawn from my thesis figures. ERA5 data: Copernicus Climate Change Service. Tracking: Vishnu et al. (2020). Coastline: Natural Earth. No trackers on this site.</p></div></footer>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research: AI weather models and the monsoon. Ratul Tarafder</title>
+<meta name="description" content="An interactive look at how closely AI weather models follow monsoon storms, compared with the ECMWF ensemble.">
+<link rel="canonical" href="https://ratultarafder.github.io/research/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Research: AI weather models and the monsoon. Ratul Tarafder">
+<meta property="og:description" content="An interactive look at how closely AI weather models follow monsoon storms, compared with the ECMWF ensemble.">
+<meta property="og:url" content="https://ratultarafder.github.io/research/">
+<meta property="og:image" content="https://ratultarafder.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="../assets/style.css">
+<script type="module" src="../assets/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="../">Ratul Tarafder</a>
+<nav aria-label="Main"><a href="../about/">About</a><a href="../research/" aria-current=page>Research</a><a href="../projects/">Projects</a><a href="../beyond/">Beyond</a><a href="../contact/">Contact</a></nav>
+<button class="tool" id="search" type="button" aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><kbd>⌘ K</kbd></button>
+<button class="tool" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+<a class="btn main" href="../cv/">CV</a>
+</div></header>
+<dialog id="find" aria-label="Search this site"><label class="vh" for="q">Search this site</label><input id="q" type="search" placeholder="Search pages, projects or skills" autocomplete="off"><ul id="hits"><li><a href="../" data-k="photo name">Home<small>Start page</small></a></li><li><a href="../about/" data-k="education iiser bs-ms physics experience skills python courses">About me<small>Background, timeline and skills</small></a></li><li><a href="../about/#path" data-k="experience seema sharma ashna bajpai bedartha goswami">Timeline<small>Every project and role since 2023</small></a></li><li><a href="../research/" data-k="thesis weather aurora fourcastnet pangu fengwu ecmwf explorer">Research<small>How far off each forecast is, on a map</small></a></li><li><a href="../research/monsoon-lows/" data-k="monsoon low pressure systems bootstrap brier detection limits">Thesis case study<small>Full results, with charts and number tables</small></a></li><li><a href="../projects/" data-k="all work list">Projects<small>Everything I have built</small></a></li><li><a href="../projects/first-physics/" data-k="pythia geant4 lhc proton bone srru2o6 xrd rietveld synthesis materials">First physics projects<small>Collisions, tissue and a crystal, 2023 to 2024</small></a></li><li><a href="../projects/chroma-calo/" data-k="geant4 c++ root scintillator physics calorimeter">Chroma.Calo<small>A five-crystal particle detector, simulated</small></a></li><li><a href="../projects/code-review/" data-k="github pull request coderabbit internship industry">Automated code review<small>Internship at Coriolis Technologies, 2025</small></a></li><li><a href="../projects/lara/" data-k="rust tauri react typescript ffmpeg">Lara<small>An open-source video editor with AI</small></a></li><li><a href="../beyond/" data-k="pixels club abhyasika disha volunteer">Beyond work<small>Photography and teaching</small></a></li><li><a href="../cv/" data-k="resume pdf download">CV<small>Two pages, ready to print</small></a></li><li><a href="../contact/" data-k="email linkedin github phd role hire">Contact<small>How to reach me</small></a></li></ul><p id="none" class="soft" hidden>Nothing matches. Try a project name or a tool.</p></dialog>
+<main id="main">
+<div class="band"><div class="map" data-mode="band" aria-hidden="true"><canvas></canvas><canvas></canvas><canvas></canvas></div>
+<div class="wrap"><h1>Testing AI on the monsoon</h1><p>AI weather models look excellent on global scores. They learned from past weather instead of solving the physics. My thesis asked whether they can still follow the weak, wandering storms that bring India its rain.</p><button type="button" class="wind" data-what=" the wind">Pause the wind</button></div></div>
+<section><div class="wrap">
+<div class="intro"><h2>How far off is each forecast?</h2>
+<p>Picture a storm centred on Visakhapatnam. Each ring shows how far away, on average, a forecast would put it. Choose a day, then a model.</p></div>
+<div class="explore">
+<div class="map" id="rings" role="img" aria-label="Map with a ring around Visakhapatnam for each forecast system. The ring radius is the mean track position error listed beside the map."><canvas></canvas></div>
+<div>
+<form id="days"><fieldset class="days"><legend>Days after the storm forms</legend><label><input type="radio" name="day" value="0" checked><span>1</span></label><label><input type="radio" name="day" value="1"><span>2</span></label><label><input type="radio" name="day" value="2"><span>3</span></label><label><input type="radio" name="day" value="3"><span>4</span></label><label><input type="radio" name="day" value="4"><span>5</span></label></fieldset></form>
+<ul class="sys" id="systems"></ul>
+<p class="keyrow small"><span style="--c:var(--ai)"><i></i>AI model</span><span style="--c:var(--ec)"><i></i>Physics-based, ECMWF</span><span class="soft">Thin line: 95% interval</span></p>
+<p class="say" id="say" aria-live="polite"></p>
+</div></div>
+<noscript><p>The interactive figure needs JavaScript. The same numbers are in the <a href="monsoon-lows/">case study</a>.</p></noscript>
+</div></section>
+<section class="tint"><div class="wrap"><div class="intro"><h2>What I found</h2></div><div class="finds">
+<div><h3>Three of four AI models beat ECMWF</h3><p>Aurora 1.5, Pangu-Weather and FengWu track these storms more closely than the ECMWF forecast of the same kind, for weak lows and for stronger depressions. FourCastNet 3 does worse.</p></div>
+<div><h3>The path is better than the timing</h3><p>From day 4 every system lags behind the real storm more than it drifts to the side. The route is a safer guide than the position at a given hour.</p></div>
+<div><h3>False alarms are still unmeasured</h3><p>I only ran forecasts where a storm did form. How often these models invent one is the next thing to test.</p></div>
+</div></div></section>
+<section><div class="wrap feat"><div><div class="map" data-mode="track" role="img" aria-label="Map of India and the Bay of Bengal with the wind of the August 2024 depression. The observed storm runs west from the Bay to central India. The FengWu forecast runs north of it."><canvas></canvas><canvas></canvas><canvas></canvas></div>
+<div class="key"><span><i></i>Where the storm went</span><span><i class="ai"></i>Where one AI model sent it, a day before it formed</span></div></div>
+<div class="stackv"><h2>One storm, up close</h2><p>In late August 2024 a depression crossed from the Bay of Bengal into central India and flooded parts of Andhra Pradesh and Telangana. FengWu, started a day before it formed, sent it inland on a path a little too far north.</p>
+<p class="small soft num" id="readout">Point at the map to read the flow at 850 hPa.</p><button type="button" class="wind" data-what=" the wind">Pause the wind</button></div></div></section>
+<section><div class="wrap"><div class="intro"><h2>How the test works</h2></div>
+<ol class="steps" data-in>
+<li style="--i:0"><h3>Find the storms</h3><p>A tracker built for monsoon lows picks out 133 of them in ERA5.</p></li>
+<li style="--i:1"><h3>Run the forecasts</h3><p>Each system starts 24, 48, 72 and 120 hours before every storm forms.</p></li>
+<li style="--i:2"><h3>Track them the same way</h3><p>The same tracker reads all six forecasts, so any gap comes from the forecast.</p></li>
+<li style="--i:3"><h3>Compare like with like</h3><p>Ensembles face the ECMWF ensemble. Single forecasts face its control run.</p></li>
+<li style="--i:4"><h3>Test the result</h3><p>Whole storms are resampled 1,000 times to see if the ranking holds.</p></li>
+</ol>
+<div class="more"><a class="btn main" href="monsoon-lows/">Read the full case study</a><a class="btn" href="https://dyn-warrior.github.io/lps-thesis-supplement/">Browse all 211 figures</a></div>
+</div></section>
+<section class="chain"><div class="wrap"><div class=" p-code"><span>Before this</span><a href="../projects/code-review/">Automated code review</a><p>Six months of working on software that reads and judges code.</p></div><div class="nx p-timeline"><span>What came next</span><a href="../projects/lara/">Lara</a><p>From testing other people’s AI models to building a tool around one.</p></div></div></section>
+<section class="call"><div class="wrap"><h2>I am looking for a PhD or a research role in applied AI.</h2><a class="btn" href="../contact/">Get in touch</a></div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../about/">About</a><a href="../research/" aria-current=page>Research</a><a href="../projects/">Projects</a><a href="../beyond/">Beyond</a><a href="../contact/">Contact</a><a href="../cv/">CV</a></nav><nav aria-label="Profiles"><a href="https://www.linkedin.com/in/ratul-tarafder/">LinkedIn</a><a href="https://github.com/dyn-warrior">GitHub</a></nav><p>Storm maps are redrawn from my thesis figures. ERA5 data: Copernicus Climate Change Service. Tracking: Vishnu et al. (2020). Coastline: Natural Earth. No trackers on this site.</p></div></footer>
+</body>
+</html>

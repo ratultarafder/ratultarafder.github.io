@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chroma.Calo: a simulated crystal calorimeter. Ratul Tarafder</title>
+<meta name="description" content="A five-crystal particle detector simulated in Geant4 and C++, and where a 10 GeV electron leaves its energy.">
+<link rel="canonical" href="https://ratultarafder.github.io/projects/chroma-calo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Chroma.Calo: a simulated crystal calorimeter. Ratul Tarafder">
+<meta property="og:description" content="A five-crystal particle detector simulated in Geant4 and C++, and where a 10 GeV electron leaves its energy.">
+<meta property="og:url" content="https://ratultarafder.github.io/projects/chroma-calo/">
+<meta property="og:image" content="https://ratultarafder.github.io/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme=(()=>{try{return localStorage.theme}catch{}})()||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light')</script>
+<link rel="stylesheet" href="../../assets/style.css">
+<script type="module" src="../../assets/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="name" href="../../">Ratul Tarafder</a>
+<nav aria-label="Main"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../projects/" aria-current=page>Projects</a><a href="../../beyond/">Beyond</a><a href="../../contact/">Contact</a></nav>
+<button class="tool" id="search" type="button" aria-label="Search this site"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><kbd>⌘ K</kbd></button>
+<button class="tool" id="theme" type="button" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+<a class="btn main" href="../../cv/">CV</a>
+</div></header>
+<dialog id="find" aria-label="Search this site"><label class="vh" for="q">Search this site</label><input id="q" type="search" placeholder="Search pages, projects or skills" autocomplete="off"><ul id="hits"><li><a href="../../" data-k="photo name">Home<small>Start page</small></a></li><li><a href="../../about/" data-k="education iiser bs-ms physics experience skills python courses">About me<small>Background, timeline and skills</small></a></li><li><a href="../../about/#path" data-k="experience seema sharma ashna bajpai bedartha goswami">Timeline<small>Every project and role since 2023</small></a></li><li><a href="../../research/" data-k="thesis weather aurora fourcastnet pangu fengwu ecmwf explorer">Research<small>How far off each forecast is, on a map</small></a></li><li><a href="../../research/monsoon-lows/" data-k="monsoon low pressure systems bootstrap brier detection limits">Thesis case study<small>Full results, with charts and number tables</small></a></li><li><a href="../../projects/" data-k="all work list">Projects<small>Everything I have built</small></a></li><li><a href="../../projects/first-physics/" data-k="pythia geant4 lhc proton bone srru2o6 xrd rietveld synthesis materials">First physics projects<small>Collisions, tissue and a crystal, 2023 to 2024</small></a></li><li><a href="../../projects/chroma-calo/" data-k="geant4 c++ root scintillator physics calorimeter">Chroma.Calo<small>A five-crystal particle detector, simulated</small></a></li><li><a href="../../projects/code-review/" data-k="github pull request coderabbit internship industry">Automated code review<small>Internship at Coriolis Technologies, 2025</small></a></li><li><a href="../../projects/lara/" data-k="rust tauri react typescript ffmpeg">Lara<small>An open-source video editor with AI</small></a></li><li><a href="../../beyond/" data-k="pixels club abhyasika disha volunteer">Beyond work<small>Photography and teaching</small></a></li><li><a href="../../cv/" data-k="resume pdf download">CV<small>Two pages, ready to print</small></a></li><li><a href="../../contact/" data-k="email linkedin github phd role hire">Contact<small>How to reach me</small></a></li></ul><p id="none" class="soft" hidden>Nothing matches. Try a project name or a tool.</p></dialog>
+<main id="main">
+<div class="open1 p-detector"><div class="wrap"><div><time>2024</time><h1>Chroma.Calo</h1><p>A particle detector made of five crystals, built in simulation to see where an electron’s energy goes.</p><button type="button" class="wind">Pause animation</button></div>
+<div><div class="dots " data-dots="detector" role="img" aria-label="Illustration: an electron spreading through five crystals"></div><p class="small" style="margin-top:.4rem">Illustration: an electron spreading through five crystals</p></div></div></div>
+<div class="paper p-detector"><div class="wrap">
+<h2 style="margin-top:0">The idea</h2>
+<p>A calorimeter measures a particle by stopping it. Scintillating crystals glow as they absorb energy, and an ordinary detector only sees the total glow. In chromatic calorimetry each layer glows in its own colour, so the light can also tell you how deep the energy went.</p>
+<p>For that to work, the layers are ordered by colour. The crystal that emits the longest wavelength comes first and the shortest last, so that light can pass one way along the stack.</p>
+<h2>What I built</h2>
+<p>I wrote the detector in C++ with Geant4, the toolkit used for experiments at CERN. An electron of 10 GeV enters from the left. At every step the program records which crystal it is in and how much energy it leaves there, then fills histograms in ROOT.</p>
+<div style="margin-top:2rem"><div class="vis shower" id="shower" role="img" aria-label="Animated illustration of an electron entering five crystals and branching into a shower of particles, most of it in the second crystal."><canvas></canvas></div></div><p class="small soft" style="margin-top:.7rem">How a shower builds up. An illustration; the simulated energies are below.</p>
+<figure class="fig"><img class="vis" src="../../assets/img/chroma-shower.webp" width="994" height="540" loading="lazy" alt="Geant4 display: thousands of green tracks spread out from the beam along the crystal stack.">
+<figcaption><strong>A run in Geant4.</strong> Tracks of the shower inside the crystal stack.</figcaption></figure>
+<h2>Where the energy went</h2>
+<p>About 8 of the 10 GeV stop in the second crystal, 12 cm of dense lead tungstate. Little is left for the crystals behind it.</p>
+<figure class="fig"><div class="stack" role="img" aria-label="Mean energy absorbed in beam order: GAGG 0.42 GeV, lead tungstate 8.00 GeV, BGO 0.30 GeV, lead tungstate 0.04 GeV, LYSO not plotted.">
+<div style="--l:4;--k:#c9a400"><div class="cr"></div><div class="lab"><strong>0.42</strong>GAGG</div></div>
+<div style="--l:12;--k:var(--ink)"><div class="cr hit"></div><div class="lab"><strong>8.00 GeV</strong>PWO</div></div>
+<div style="--l:6;--k:#1398ad"><div class="cr"></div><div class="lab"><strong>0.30</strong>BGO</div></div>
+<div style="--l:24;--k:var(--ink)"><div class="cr"></div><div class="lab"><strong>0.04</strong>PWO</div></div>
+<div style="--l:4;--k:#3a66d6"><div class="cr"></div><div class="lab"><strong>n/a</strong>LYSO</div></div></div>
+<figcaption><strong>Mean energy absorbed per electron.</strong> Widths follow the crystal lengths in the code. The recorded run is small, 50 electrons, so read these as rough values.</figcaption></figure>
+<div class="tw"><table><thead><tr><th scope="col">Crystal</th><th scope="col">Material</th><th scope="col">Length</th><th scope="col">Peak emission</th></tr></thead><tbody>
+<tr><th scope="row">GAGG</th><td>Gadolinium aluminium gallium garnet</td><td>4 cm</td><td>540 nm</td></tr>
+<tr><th scope="row">PWO</th><td>Lead tungstate</td><td>12 cm</td><td>420 nm</td></tr>
+<tr><th scope="row">BGO</th><td>Bismuth germanate</td><td>6 cm</td><td>480 nm</td></tr>
+<tr><th scope="row">PWO</th><td>Lead tungstate</td><td>24 cm</td><td>420 nm</td></tr>
+<tr><th scope="row">LYSO</th><td>Lutetium yttrium orthosilicate</td><td>4 cm</td><td>420 nm</td></tr></tbody></table></div>
+<h2>What it taught me</h2>
+<p>This was where physics turned into data analysis for me: deciding what to record, summarising it honestly, and checking that the answer makes physical sense. It counts energy, not light, so simulating the glow itself would be the next step.</p>
+<div class="more"><a class="btn main" href="https://github.com/dyn-warrior/Chroma.Calo---Geant4">Code and slides on GitHub</a><a class="btn" href="../">All projects</a></div>
+</div></div>
+<section class="chain"><div class="wrap"><div class=" p-collisions"><span>Before this</span><a href="../../projects/first-physics/">First physics projects</a><p>Where I learned to simulate electrons, in tissue instead of crystals.</p></div><div class="nx p-code"><span>What came next</span><a href="../../projects/code-review/">Automated code review</a><p>After courses in machine learning, six months of using it in industry.</p></div></div></section>
+</main>
+<footer><div class="wrap"><nav aria-label="Footer"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../projects/" aria-current=page>Projects</a><a href="../../beyond/">Beyond</a><a href="../../contact/">Contact</a><a href="../../cv/">CV</a></nav><nav aria-label="Profiles"><a href="https://www.linkedin.com/in/ratul-tarafder/">LinkedIn</a><a href="https://github.com/dyn-warrior">GitHub</a></nav><p>No trackers on this site.</p></div></footer>
+</body>
+</html>
